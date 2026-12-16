@@ -1,0 +1,7 @@
+{
+  "high_threshold": 0.803,
+  "marginal_threshold": 0.683,
+  "min_coverage": 0.22,
+  "n_good": 17,
+  "n_bad": 23
+}

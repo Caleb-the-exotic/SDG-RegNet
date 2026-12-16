@@ -1,0 +1,47 @@
+seed: 42
+cache_dir: "cache"
+output_dir: "outputs"
+
+data:
+  volume_shape: [88, 88, 88]
+  voxel_size_mm: 1.6
+  ct_noise_hu: 25.0
+  hu_threshold: 300.0
+  num_targets: 8
+
+simulator:
+  default_noise_mm: 0.35
+  default_cartilage_offset_mm: 0.6
+  default_outlier_ratio: 0.03
+  default_occlusion_pct: 20.0
+  default_azimuth_deg: 15.0
+  default_elevation_deg: 20.0
+  camera_distance_mm: 175.0
+
+sdf:
+  hidden_dim: 96
+  num_layers: 4
+  omega_0: 30.0
+  epochs: 32
+  batch_size: 2048
+  lr: 0.0012
+  eikonal_weight: 0.12
+  normal_weight: 0.45
+
+registration:
+  huber_delta_mm: 2.0
+  normal_weight: 0.35
+  max_iters: 30
+  lm_damping: 0.01
+  voxel_size_fpfh_mm: 4.5
+
+confidence:
+  high_threshold: 0.72
+  marginal_threshold: 0.46
+  min_coverage: 0.12
+  inlier_thresh_mm: 2.0
+  residual_scale_mm: 2.5
+
+server:
+  host: "127.0.0.1"
+  port: 8000
